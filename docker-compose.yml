@@ -1,0 +1,15 @@
+services:
+  print-gateway:
+    build: .
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:?Set API_KEY in .env}
+      ALLOWED_PRINTER_CIDRS: ${ALLOWED_PRINTER_CIDRS:?Set ALLOWED_PRINTER_CIDRS in .env}
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - cups-config:/etc/cups
+      - cups-spool:/var/spool/cups
+volumes:
+  cups-config:
+  cups-spool:
